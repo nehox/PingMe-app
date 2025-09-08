@@ -1,0 +1,106 @@
+//
+//  Configuration.swift
+//  PingMeApp
+//
+//  Configuration template for easy setup
+//
+
+import Foundation
+
+// MARK: - Configuration Template
+// Copiez ce fichier et renommez-le en Configuration.swift
+// Modifiez les valeurs selon votre environnement
+
+struct Configuration {
+    
+    // MARK: - Server Configuration
+    // 🔧 MODIFIER CES URLS SELON VOTRE BACKEND
+    
+    #if DEBUG
+    // URLs de développement (localhost)
+    static let apiBaseURL = "http://localhost:8080"
+    static let webSocketURL = "ws://localhost:8080"
+    #else
+    // URLs de production
+    static let apiBaseURL = "https://votre-backend-prod.com"
+    static let webSocketURL = "wss://votre-backend-prod.com"
+    #endif
+    
+    // MARK: - API Configuration
+    static let requestTimeout: TimeInterval = 30.0
+    static let maxRetryAttempts = 3
+    static let retryDelay: TimeInterval = 2.0
+    
+    // MARK: - WebSocket Configuration
+    static let websocketReconnectDelay: TimeInterval = 5.0
+    static let websocketMaxReconnectAttempts = 5
+    static let websocketPingInterval: TimeInterval = 30.0
+    
+    // MARK: - UI Configuration
+    static let messagePageSize = 50
+    static let conversationPageSize = 20
+    static let maxMessageLength = 1000
+    static let typingIndicatorTimeout: TimeInterval = 3.0
+    
+    // MARK: - Security Configuration
+    static let keychainServiceName = "com.pingme.app.keychain"
+    static let tokenExpirationBuffer: TimeInterval = 300 // 5 minutes
+    
+    // MARK: - Feature Flags
+    static let enableTypingIndicators = true
+    static let enableMessageReactions = false // Future feature
+    static let enableVoiceMessages = false    // Future feature
+    static let enableFileSharing = false      // Future feature
+    static let enablePushNotifications = false // Future feature
+    
+    // MARK: - Debug Configuration
+    static let enableNetworkLogging = true
+    static let enableWebSocketLogging = true
+    static let enablePerformanceMonitoring = false
+}
+
+// MARK: - Quick Setup Guide
+/*
+ 
+ GUIDE DE CONFIGURATION RAPIDE:
+ 
+ 1. 🔧 MODIFIER LES URLS:
+    - Changez apiBaseURL et webSocketURL pour pointer vers votre backend
+    - Utilisez http://localhost:8080 pour le développement local
+    - Utilisez https:// pour la production
+ 
+ 2. 📱 BACKEND REQUIREMENTS:
+    Votre backend Vapor doit exposer ces endpoints:
+    
+    POST /auth/register
+    POST /auth/login  
+    GET  /users/me
+    GET  /users
+    GET  /conversations
+    POST /conversations
+    GET  /conversations/{id}/messages
+    POST /conversations/{id}/messages
+    WebSocket: /chat/{conversationId}
+ 
+ 3. 🔑 AUTHENTIFICATION:
+    - L'app envoie Bearer tokens dans les headers
+    - Les tokens sont stockés de façon sécurisée dans le Keychain
+    - La validation automatique des tokens est activée
+ 
+ 4. 🌐 WEBSOCKET:
+    - Connexion automatique lors de l'ouverture du chat
+    - Reconnexion automatique en cas de perte de connexion
+    - Support des indicateurs de frappe (optionnel)
+ 
+ 5. 🚀 LANCEMENT:
+    - Modifiez les URLs ci-dessus
+    - Lancez votre backend Vapor
+    - Compilez et lancez l'app iOS
+    - Créez un compte ou connectez-vous
+ 
+ 6. 🐛 DEBUGGAGE:
+    - Les logs détaillés sont activés en mode DEBUG
+    - Vérifiez la console Xcode pour les erreurs réseau
+    - Testez d'abord avec un backend local
+ 
+ */
